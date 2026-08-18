@@ -30,6 +30,21 @@ services:
       - bitrx
     restart: unless-stopped
 
+  news-mcp:
+    build: ./systems/news-mcp
+    container_name: bitrx-news-mcp
+    ports:
+      - "8004:8004"
+    environment:
+      - NEWS_URL=http://news-website:8003
+      - NTP_URL=http://ntp:8001
+    depends_on:
+      - news-website
+      - ntp
+    networks:
+      - bitrx
+    restart: unless-stopped
+
   chroma:
     image: chromadb/chroma:latest
     container_name: bitrx-chroma

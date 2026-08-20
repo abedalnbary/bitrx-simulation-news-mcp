@@ -6,7 +6,7 @@ services:
     build: ./systems/ntp
     container_name: bitrx-ntp
     ports:
-      - "8001:8001"
+      - "8021:8001"
     environment:
       - SPEED_MULTIPLIER=60
       - SIM_START=2024-06-10T08:00:00Z
